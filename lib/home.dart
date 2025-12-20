@@ -3,6 +3,7 @@ import 'timer.dart';
 import 'stats_page.dart';
 import 'level_page.dart';
 import 'dart:io';
+import 'package:google_fonts/google_fonts.dart';
 
 class FocusUpHome extends StatelessWidget {
   const FocusUpHome({super.key});
@@ -33,15 +34,22 @@ class FocusUpHome extends StatelessWidget {
 
             // Badge + Text Row
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: const [
-                Text(
-                  '오늘도 열심히!',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    '오늘도 열심히!',
+                    style: GoogleFonts.permanentMarker( // 그래피티/손글씨 느낌
+                      fontSize: 28,
+                      color: const Color.fromARGB(255, 47, 174, 202),
+                      shadows: [
+                        Shadow(
+                          offset: Offset(3, 3),
+                          blurRadius: 5,
+                          color: Colors.black45,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
                 Icon(
                   Icons.emoji_events,
                   size: 40,

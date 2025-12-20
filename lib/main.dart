@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'home.dart';
+import 'login_page.dart';
 import 'level_page.dart';
 import 'stats_page.dart';
-import 'study_data.dart'; 
+import 'study_data.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
         '/level': (context) => const LevelPage(),
         '/stats': (context) => const StatsPage(),
       },
-      home: const FocusUpHome(),
+      home: const LoginPage(),  // 변경
     );
   }
 }
