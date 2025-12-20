@@ -1,24 +1,24 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class StudyData {
-  // 🧠 전체 누적 공부 시간 (분)
+  //  전체 누적 공부 시간 (분)
   static int totalStudyMinutes = 0;
 
-  // 📊 주간 공부 기록
+  // 주간 공부 기록
   static List<int> weeklyMinutes = List.filled(7, 0);
 
-  // ⭐ 레벨 시스템
+  // 레벨 시스템
   static int level = 1;
   static int currentXp = 0;
   static int gems = 0; // 레벨업 보상
 
-  // 🧩 다음 레벨까지 필요한 XP 계산
+  // 다음 레벨까지 필요한 XP 계산
   static int get requiredXp => 100 + (level - 1) * 20;
 
-  // 📌 저장된 마지막 저장 요일
+  // 저장된 마지막 저장 요일
   static int lastSavedWeekday = DateTime.now().weekday;
 
-  // 🚀 데이터 로드
+  // 데이터 로드
   static Future<void> loadData() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -33,7 +33,7 @@ class StudyData {
         ?? List.filled(7, 0);
   }
 
-  // 💾 저장 기능
+  // 저장 기능
   static Future<void> saveData() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -47,7 +47,7 @@ class StudyData {
       weeklyMinutes.map((e) => e.toString()).toList());
   }
 
-  // 📌 주간 데이터 초기화 (주 바뀌면 실행)
+  // 주간 데이터 초기화 (주 바뀌면 실행)
   static Future<void> checkWeeklyReset() async {
     int today = DateTime.now().weekday;
 
@@ -59,7 +59,7 @@ class StudyData {
     saveData();
   }
 
-  // 🕒 공부 시간 기록
+  // 공부 시간 기록
   static Future<void> addStudyMinutes(int minutes) async {
     totalStudyMinutes += minutes;
 
@@ -69,7 +69,7 @@ class StudyData {
     await saveData();
   }
 
-  // ⭐ XP 증가 및 레벨업
+  //  XP 증가 및 레벨업
   static Future<void> addXp(int xp) async {
     currentXp += xp;
 
@@ -82,7 +82,7 @@ class StudyData {
     await saveData();
   }
 
-  // 🔥 배지 시스템
+  // 배지 시스템
   static String getBadge() {
     if (level >= 20) return "정원";
     if (level >= 10) return "나무";

@@ -51,12 +51,12 @@ class _SignupPageState extends State<SignupPage> {
       return;
     }
 
-    // 실제 저장은 없고, 로그인 페이지로 돌아감
+    
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('회원가입 완료! 로그인 페이지로 이동합니다')),
     );
 
-    Navigator.pop(context); // 뒤로가기: 로그인 페이지로
+    Navigator.pop(context); 
   }
 
   @override
@@ -69,7 +69,7 @@ class _SignupPageState extends State<SignupPage> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
-            Navigator.pop(context); // 뒤로가기
+            Navigator.pop(context); 
           },
         ),
         title: const Text(

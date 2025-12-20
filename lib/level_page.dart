@@ -26,7 +26,7 @@ class LevelPage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // 🏆 레벨 표시
+            // 레벨 표시
             Text(
               'Lv. $level',
               style: const TextStyle(
@@ -45,7 +45,7 @@ class LevelPage extends StatelessWidget {
 
             const SizedBox(height: 40),
 
-            // ⭐ XP 게이지
+            //  XP 게이지
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
@@ -76,7 +76,7 @@ class LevelPage extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            // 🔥 다음 레벨 정보
+            //  다음 레벨 정보
             Text(
               '다음 레벨까지 $remainXp XP 남았어요!',
               style: const TextStyle(
@@ -117,7 +117,7 @@ class LevelPage extends StatelessWidget {
     );
   }
 
-  // 🎖️ 레벨 칭호
+  //  레벨 칭호
   String getLevelTitle(int level) {
     if (level < 3) return '집중 새싹 🌱';
     if (level < 5) return '루틴 초보 📘';
@@ -125,7 +125,7 @@ class LevelPage extends StatelessWidget {
     return '시간 지배자 👑';
   }
 
-  // ⏱️ 총 시간 포맷
+  //  총 시간 포맷
   String formatTotalTime(int minutes) {
     final int h = minutes ~/ 60;
     final int m = minutes % 60;

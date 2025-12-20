@@ -13,7 +13,6 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController _idController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
-  // 미리 설정된 아이디와 비밀번호
   final String correctId = 'testuser';
   final String correctPassword = '1234';
 

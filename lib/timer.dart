@@ -23,7 +23,7 @@ class _TimerPageState extends State<TimerPage> {
   }
 
   void startTimer() {
-  timer?.cancel(); // ✅ 기존 타이머 정리
+  timer?.cancel(); 
 
   setState(() {
     isRunning = true;
@@ -39,7 +39,7 @@ class _TimerPageState extends State<TimerPage> {
       setState(() {
         isRunning = false;
       });
-      showFinishDialog(); // ✅ 여기서 확실히 호출됨
+      showFinishDialog(); 
     }
   });
 }
@@ -70,17 +70,17 @@ class _TimerPageState extends State<TimerPage> {
   void setDemoTime() {
     stopTimer();
     setState(() {
-      totalSeconds = 15; // 🔥 시연용 15초
+      totalSeconds = 15; // 시연용 15초
       seconds = totalSeconds;
     });
   }
 
-  // ✅ 종료 알림 팝업
+  // 종료 알림 팝업
 void showFinishDialog() {
   int studiedMinutes;
 
   if (totalSeconds <= 60) {
-    studiedMinutes = 1; // 시연 보정
+    studiedMinutes = 1; 
   } else {
     studiedMinutes = totalSeconds ~/ 60;
   }
@@ -101,19 +101,19 @@ void showFinishDialog() {
         ],
       ),
       actions: [
-        // ✅ 확인 → 홈으로
+        //  확인 → 홈으로
         TextButton(
           onPressed: () {
             StudyData.addStudyMinutes(studiedMinutes);
             StudyData.addXp(gainedXp);
 
             Navigator.pop(context);
-            Navigator.pop(context); // TimerPage 종료 → Home
+            Navigator.pop(context); 
           },
           child: const Text('확인'),
         ),
 
-        // 📊 통계로 이동
+        // 통계로 이동
         TextButton(
           onPressed: () {
             StudyData.addStudyMinutes(studiedMinutes);
@@ -125,7 +125,7 @@ void showFinishDialog() {
           child: const Text('통계 보기'),
         ),
 
-        // 🏆 레벨 확인
+        // 레벨 확인
         TextButton(
           onPressed: () {
             StudyData.addStudyMinutes(studiedMinutes);
@@ -191,7 +191,7 @@ void showFinishDialog() {
 
             const SizedBox(height: 40),
 
-            // ✅ 원형 타이머
+            // 원형 타이머
             Stack(
               alignment: Alignment.center,
               children: [
@@ -219,7 +219,7 @@ void showFinishDialog() {
 
             const SizedBox(height: 40),
 
-            // ✅ 재생 / 리셋 버튼
+            // 재생 / 리셋 버튼
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -230,7 +230,7 @@ void showFinishDialog() {
                     if (isRunning) {
                       stopTimer();
                     } else {
-                      startTimer(); // ✅ setState 여기서 안 함
+                      startTimer(); 
                     }
                   },
                 ),

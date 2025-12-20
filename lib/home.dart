@@ -38,7 +38,7 @@ class FocusUpHome extends StatelessWidget {
                 children: [
                   Text(
                     '오늘도 열심히!',
-                    style: GoogleFonts.permanentMarker( // 그래피티/손글씨 느낌
+                    style: GoogleFonts.permanentMarker( 
                       fontSize: 28,
                       color: const Color.fromARGB(255, 47, 174, 202),
                       shadows: [
